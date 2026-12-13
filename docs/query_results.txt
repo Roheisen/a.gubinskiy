@@ -1,0 +1,149 @@
+===== 01_easy.sql =====
+ product_id |          title           | release_date | age_rating | price 
+------------+--------------------------+--------------+------------+-------
+          7 | Knives Out               | 2019-11-27   | PG-13      | 13.49
+          8 | Parasite                 | 2019-05-30   | R          | 14.49
+          6 | Moonlight                | 2016-10-21   | R          | 12.49
+          2 | Arrival                  | 2016-09-01   | PG-13      | 14.99
+          4 | Mad Max: Fury Road       | 2015-05-07   | R          | 13.99
+          1 | The Grand Budapest Hotel | 2014-03-06   | R          | 12.99
+          5 | The Social Network       | 2010-10-01   | PG-13      | 10.99
+          9 | The Incredibles          | 2004-11-05   | PG         |  9.99
+          3 | Spirited Away            | 2001-07-20   | PG         | 11.99
+(9 rows)
+
+
+===== 02_easy.sql =====
+   sku   |     title      | price 
+---------+----------------+-------
+ GAM-005 | Portal 2       |  9.99
+ GAM-006 | Hollow Knight  | 14.99
+ GAM-002 | Stardew Valley | 14.99
+ GAM-003 | Celeste        | 19.99
+(4 rows)
+
+
+===== 03_easy.sql =====
+ order_id | customer_id |       ordered_at       | status  | currency 
+----------+-------------+------------------------+---------+----------
+        9 |           9 | 2025-06-18 09:35:00+03 | pending | NZD
+        7 |           7 | 2025-06-16 23:10:00+03 | paid    | EUR
+        3 |           3 | 2025-06-12 12:15:00+03 | paid    | GBP
+(3 rows)
+
+
+===== 04_easy.sql =====
+ genre_id |     name     
+----------+--------------
+        4 | Action
+        7 | Adventure
+        3 | Animation
+        5 | Comedy
+       12 | Fantasy
+       11 | Platformer
+        9 | Puzzle
+        8 | Role-Playing
+       10 | Simulation
+(9 rows)
+
+
+===== 05_medium.sql =====
+ customer_id | first_name | last_name | order_id |       ordered_at       | line_count | order_total 
+-------------+------------+-----------+----------+------------------------+------------+-------------
+           3 | Sam        | Patel     |       12 | 2025-06-22 11:55:00+03 |          2 |       52.48
+           2 | Jamie      | Chen      |       11 | 2025-06-21 20:45:00+03 |          1 |       10.99
+           1 | Alex       | Morgan    |       10 | 2025-06-20 18:20:00+03 |          2 |       38.48
+           9 | Drew       | Wilson    |        9 | 2025-06-18 09:35:00+03 |          2 |       49.98
+           8 | Riley      | Park      |        8 | 2025-06-17 14:50:00+03 |          2 |       36.98
+           7 | Morgan     | Diaz      |        7 | 2025-06-16 23:10:00+03 |          2 |       74.98
+           6 | Casey      | Ross      |        6 | 2025-06-15 16:05:00+03 |          3 |       39.47
+           5 | Jordan     | Lee       |        5 | 2025-06-14 10:25:00+03 |          1 |       13.99
+           4 | Taylor     | Kim       |        4 | 2025-06-13 21:40:00+03 |          3 |       44.97
+           3 | Sam        | Patel     |        3 | 2025-06-12 12:15:00+03 |          3 |       84.97
+           2 | Jamie      | Chen      |        2 | 2025-06-11 15:30:00+03 |          2 |       29.98
+           1 | Alex       | Morgan    |        1 | 2025-06-10 13:00:00+03 |          2 |       37.98
+(12 rows)
+
+
+===== 06_medium.sql =====
+      genre      | product_type |          title           | release_date 
+-----------------+--------------+--------------------------+--------------
+ Action          | film         | Mad Max: Fury Road       | 2015-05-07
+ Action          | film         | The Incredibles          | 2004-11-05
+ Action          | game         | Hades                    | 2020-09-17
+ Action          | game         | The Witcher 3: Wild Hunt | 2015-05-19
+ Adventure       | film         | Mad Max: Fury Road       | 2015-05-07
+ Adventure       | film         | Spirited Away            | 2001-07-20
+ Adventure       | film         | The Grand Budapest Hotel | 2014-03-06
+ Adventure       | game         | Baldur’s Gate 3          | 2023-08-03
+ Adventure       | game         | Celeste                  | 2018-01-25
+ Adventure       | game         | Hades                    | 2020-09-17
+ Adventure       | game         | Hollow Knight            | 2017-02-24
+ Adventure       | game         | Minecraft                | 2011-11-18
+ Adventure       | game         | The Witcher 3: Wild Hunt | 2015-05-19
+ Animation       | film         | Spirited Away            | 2001-07-20
+ Animation       | film         | The Incredibles          | 2004-11-05
+ Comedy          | film         | Knives Out               | 2019-11-27
+ Comedy          | film         | Parasite                 | 2019-05-30
+ Comedy          | film         | The Grand Budapest Hotel | 2014-03-06
+ Comedy          | game         | Portal 2                 | 2011-04-18
+ Comedy          | game         | Stardew Valley           | 2016-02-26
+ Drama           | film         | Arrival                  | 2016-09-01
+ Drama           | film         | Moonlight                | 2016-10-21
+ Drama           | film         | Parasite                 | 2019-05-30
+ Drama           | film         | The Social Network       | 2010-10-01
+ Drama           | game         | Disco Elysium            | 2019-10-15
+ Fantasy         | game         | Baldur’s Gate 3          | 2023-08-03
+ Fantasy         | game         | The Witcher 3: Wild Hunt | 2015-05-19
+ Mystery         | film         | Knives Out               | 2019-11-27
+ Platformer      | game         | Celeste                  | 2018-01-25
+ Platformer      | game         | Hollow Knight            | 2017-02-24
+ Puzzle          | game         | Portal 2                 | 2011-04-18
+ Role-Playing    | game         | Baldur’s Gate 3          | 2023-08-03
+ Role-Playing    | game         | Disco Elysium            | 2019-10-15
+ Role-Playing    | game         | Hades                    | 2020-09-17
+ Role-Playing    | game         | The Witcher 3: Wild Hunt | 2015-05-19
+ Science Fiction | film         | Arrival                  | 2016-09-01
+ Simulation      | game         | Minecraft                | 2011-11-18
+ Simulation      | game         | Stardew Valley           | 2016-02-26
+(38 rows)
+
+
+===== 07_medium.sql =====
+          title           | release_date |             platform             |     developer     
+--------------------------+--------------+----------------------------------+-------------------
+ Baldur’s Gate 3          | 2023-08-03   | PC / PlayStation / Xbox          | Larian Studios
+ Celeste                  | 2018-01-25   | PC / PlayStation / Xbox / Switch | Maddy Makes Games
+ Disco Elysium            | 2019-10-15   | PC / PlayStation / Xbox / Switch | ZA/UM
+ Hades                    | 2020-09-17   | PC / PlayStation / Switch        | Supergiant Games
+ Hollow Knight            | 2017-02-24   | PC / PlayStation / Xbox / Switch | Team Cherry
+ Minecraft                | 2011-11-18   | PC / PlayStation / Xbox / Switch | Mojang Studios
+ Portal 2                 | 2011-04-18   | PC / PlayStation / Xbox          | Valve
+ Stardew Valley           | 2016-02-26   | PC / PlayStation / Xbox / Switch | ConcernedApe
+ The Witcher 3: Wild Hunt | 2015-05-19   | PC / PlayStation / Xbox / Switch | CD Projekt Red
+(9 rows)
+
+
+===== 08_hard.sql =====
+ product_id |          title           | product_type | revenue | units_sold 
+------------+--------------------------+--------------+---------+------------
+         13 | The Witcher 3: Wild Hunt | game         |   79.98 |          2
+(1 row)
+
+
+===== 09_hard.sql =====
+ customer_id | first_name | last_name | completed_orders | lifetime_spend 
+-------------+------------+-----------+------------------+----------------
+           1 | Alex       | Morgan    |                2 |          76.46
+(1 row)
+
+
+===== 10_hard.sql =====
+ genre_id |   name    | distinct_titles | units_sold | average_unit_price 
+----------+-----------+-----------------+------------+--------------------
+        5 | Comedy    |               3 |          4 |              13.49
+        1 | Drama     |               3 |          4 |              14.24
+        7 | Adventure |               2 |          3 |              12.66
+        3 | Animation |               2 |          2 |              10.99
+(4 rows)
+
