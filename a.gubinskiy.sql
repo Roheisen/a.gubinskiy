@@ -2,10 +2,34 @@
 -- PostgreSQL database dump
 --
 
-\restrict HH9DbA4aMDMIsxqPni4t9iNrAgeOicajs2euUWmgpOEOy39bHGof6rZQiinYaSg
+\restrict Ryl7tCSFLziUybD8VBepPY0jcOh4gmadfueSwo91QGwzXytFInycaBDg8S8VrA3
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+DROP DATABASE IF EXISTS "a.gubinskiy";
+--
+-- Name: a.gubinskiy; Type: DATABASE; Schema: -; Owner: -
+--
+
+CREATE DATABASE "a.gubinskiy" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'ru_RU.UTF-8';
+
+
+\unrestrict Ryl7tCSFLziUybD8VBepPY0jcOh4gmadfueSwo91QGwzXytFInycaBDg8S8VrA3
+\connect "a.gubinskiy"
+\restrict Ryl7tCSFLziUybD8VBepPY0jcOh4gmadfueSwo91QGwzXytFInycaBDg8S8VrA3
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -80,7 +104,7 @@ CREATE TABLE public.customer_order (
     status character varying(12) NOT NULL,
     currency character(3) NOT NULL,
     CONSTRAINT ck_orders_currency CHECK ((currency ~ '^[A-Z]{3}$'::text)),
-    CONSTRAINT ck_orders_status CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'paid'::character varying, 'fulfilled'::character varying, 'cancelled'::character varying, 'refunded'::character varying])::text[])))
+    CONSTRAINT ck_orders_status CHECK (((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('paid'::character varying)::text, ('fulfilled'::character varying)::text, ('cancelled'::character varying)::text, ('refunded'::character varying)::text])))
 );
 
 
@@ -106,7 +130,7 @@ CREATE TABLE public.genre (
     genre_id bigint NOT NULL,
     name character varying(50) NOT NULL,
     applies_to character varying(8) NOT NULL,
-    CONSTRAINT ck_genres_type CHECK (((applies_to)::text = ANY ((ARRAY['film'::character varying, 'game'::character varying, 'both'::character varying])::text[])))
+    CONSTRAINT ck_genres_type CHECK (((applies_to)::text = ANY (ARRAY[('film'::character varying)::text, ('game'::character varying)::text, ('both'::character varying)::text])))
 );
 
 
@@ -168,9 +192,9 @@ CREATE TABLE public.product (
     description text NOT NULL,
     is_active boolean DEFAULT true NOT NULL,
     CONSTRAINT ck_products_price CHECK ((price >= (0)::numeric)),
-    CONSTRAINT ck_products_rating CHECK (((age_rating)::text = ANY ((ARRAY['G'::character varying, 'PG'::character varying, 'PG-13'::character varying, 'R'::character varying, 'E'::character varying, 'E10+'::character varying, 'T'::character varying, 'M'::character varying, 'AO'::character varying])::text[]))),
+    CONSTRAINT ck_products_rating CHECK (((age_rating)::text = ANY (ARRAY[('G'::character varying)::text, ('PG'::character varying)::text, ('PG-13'::character varying)::text, ('R'::character varying)::text, ('E'::character varying)::text, ('E10+'::character varying)::text, ('T'::character varying)::text, ('M'::character varying)::text, ('AO'::character varying)::text]))),
     CONSTRAINT ck_products_title CHECK ((length(TRIM(BOTH FROM title)) > 0)),
-    CONSTRAINT ck_products_type CHECK (((product_type)::text = ANY ((ARRAY['film'::character varying, 'game'::character varying])::text[])))
+    CONSTRAINT ck_products_type CHECK (((product_type)::text = ANY (ARRAY[('film'::character varying)::text, ('game'::character varying)::text])))
 );
 
 
@@ -631,5 +655,5 @@ ALTER TABLE ONLY public.product_genre
 -- PostgreSQL database dump complete
 --
 
-\unrestrict HH9DbA4aMDMIsxqPni4t9iNrAgeOicajs2euUWmgpOEOy39bHGof6rZQiinYaSg
+\unrestrict Ryl7tCSFLziUybD8VBepPY0jcOh4gmadfueSwo91QGwzXytFInycaBDg8S8VrA3
 
