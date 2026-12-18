@@ -4,17 +4,24 @@ PostgreSQL-база `a.gubinskiy`. В проекте единый каталог
 
 ## Быстрый запуск
 
-Нужны Docker Compose v2 и GNU Make. В каталоге проекта:
+Нужны PostgreSQL 17 и GNU Make. Сначала создай базу `a.gubinskiy`, затем выполни в каталоге проекта:
 
 ```sh
-make db
 make check
 make dump
 ```
 
-`make db` запускает PostgreSQL 17 и ждёт готовности. При первом запуске на пустом томе автоматически исполняются `db/schema.sql` и `db/seed.sql`. `make check` по порядку запускает 10 запросов. `make dump` записывает полный переносимый SQL-дамп `a.gubinskiy.sql`.
+Создай базу и наполни её из SQL-файлов:
 
-Если порт 5432 занят: `POSTGRES_PORT=5433 make db`. Подключение: host `localhost`, port `5432`, user `postgres`, пароль задаётся через `POSTGRES_PASSWORD` (по умолчанию локальный `local_dev_password`).
+```sh
+createdb -U postgres a.gubinskiy
+psql -X -v ON_ERROR_STOP=1 -U postgres -d a.gubinskiy -f db/schema.sql
+psql -X -v ON_ERROR_STOP=1 -U postgres -d a.gubinskiy -f db/seed.sql
+```
+
+`make check` по порядку запускает 10 запросов. `make dump` записывает SQL-дамп `a.gubinskiy.sql`.
+
+Подключение: host `localhost`, port `5432`, user `postgres`.
 
 Полный дамп содержит DROP/CREATE базы. Восстанавливайте его только если согласны заменить существующую `a.gubinskiy`:
 
